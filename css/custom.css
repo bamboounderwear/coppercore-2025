@@ -4,16 +4,23 @@
   --copper-light: #e09150;
   --copper-dark: #a65d2b;
   --black: #111111;
+  --dark: #1a1a1a;
   --white: #ffffff;
+  --gray: #999999;
+  --gray-light: #cccccc;
   --gradient-copper: linear-gradient(135deg, var(--copper) 0%, var(--copper-light) 100%);
+  --font-serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
+  background-color: var(--black);
+  color: var(--white);
 }
 
 /* Glass Morphism Header */
@@ -40,6 +47,21 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 0;
+}
+
+/* Text Brand */
+.consistent-brand-text {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  transition: opacity 0.3s ease;
+}
+
+.consistent-brand-text:hover {
+  color: var(--white);
+  opacity: 0.8;
 }
 
 /* Enhanced Brand Animation */
@@ -83,35 +105,379 @@ body {
 }
 
 .consistent-menu-link {
-  color: var(--white);
+  color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 400;
   padding: 0.5rem 0;
   transition: all 0.3s ease;
   position: relative;
-  opacity: 0.9;
 }
 
 .consistent-menu-link:after {
   content: '';
   position: absolute;
   width: 0;
-  height: 2px;
+  height: 1px;
   bottom: 0;
   left: 0;
-  background: var(--gradient-copper);
+  background: var(--copper);
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .consistent-menu-link:hover {
-  color: var(--copper-light);
-  opacity: 1;
+  color: var(--white);
 }
 
 .consistent-menu-link:hover:after {
   width: 100%;
 }
+
+.consistent-menu-link.active {
+  color: var(--white);
+}
+
+.consistent-menu-link.active:after {
+  width: 100%;
+  background: var(--copper);
+}
+
+/* ================================
+   REDESIGNED HOMEPAGE STYLES
+   ================================ */
+
+/* Hero Section */
+.redesign-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  background-image: url('/images/hero-co.jpg');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.redesign-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+.redesign-hero-brand {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.redesign-hero-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  letter-spacing: -0.02em;
+}
+
+/* Copper Button */
+.redesign-btn-copper {
+  display: inline-block;
+  background: var(--copper);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.redesign-btn-copper:hover {
+  background: var(--copper-light);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(192, 124, 66, 0.3);
+}
+
+/* Sections */
+.redesign-section {
+  padding: 100px 0;
+}
+
+.redesign-section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.redesign-section-title-large {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.redesign-body-text {
+  font-size: 0.95rem;
+  color: var(--gray);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Arrow Link */
+.redesign-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 4px;
+}
+
+.redesign-link-arrow:hover {
+  color: var(--copper-light);
+  border-bottom-color: var(--copper-light);
+  gap: 12px;
+}
+
+.redesign-link-arrow svg {
+  transition: transform 0.3s ease;
+}
+
+.redesign-link-arrow:hover svg {
+  transform: translateX(4px);
+}
+
+/* Image Grid */
+.redesign-image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.redesign-image-grid-item {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.redesign-image-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.redesign-image-grid-item:hover img {
+  transform: scale(1.05);
+}
+
+.redesign-image-grid-large {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.redesign-image-grid-large img {
+  height: 280px;
+}
+
+.redesign-image-grid-tall {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.redesign-image-grid-tall img {
+  height: 100%;
+  min-height: 400px;
+}
+
+.redesign-image-grid-item:nth-child(3) img,
+.redesign-image-grid-item:nth-child(4) img {
+  height: 180px;
+}
+
+/* Market Cards */
+.redesign-market-card {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 0;
+}
+
+.redesign-market-card-image {
+  flex: 0 0 180px;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.redesign-market-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.redesign-market-card:hover .redesign-market-card-image img {
+  transform: scale(1.05);
+}
+
+.redesign-market-card-body {
+  flex: 1;
+}
+
+.redesign-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+/* Testimonials */
+.redesign-testimonials-section {
+  background: var(--dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.redesign-testimonial-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 32px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s ease;
+}
+
+.redesign-testimonial-card:hover {
+  border-color: rgba(192, 124, 66, 0.3);
+}
+
+.redesign-testimonial-quote {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+  font-weight: 300;
+  flex: 1;
+  margin-bottom: 24px;
+}
+
+.redesign-testimonial-author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+}
+
+.redesign-testimonial-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+.redesign-testimonial-role {
+  font-size: 0.8rem;
+  color: var(--gray);
+}
+
+/* CTA Section */
+.redesign-cta-section {
+  background: var(--black);
+  padding: 120px 0;
+}
+
+/* Footer */
+.redesign-footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 32px 0;
+}
+
+.redesign-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.redesign-footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.redesign-footer-nav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.redesign-footer-link {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.redesign-footer-link:hover,
+.redesign-footer-link.active {
+  color: var(--white);
+}
+
+.redesign-footer-link.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--copper);
+}
+
+.redesign-footer-social {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.redesign-social-icon {
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.redesign-social-icon:hover {
+  color: var(--white);
+}
+
+/* ================================
+   LEGACY STYLES (kept for other pages)
+   ================================ */
 
 /* Modern Card Design */
 .card {
@@ -246,7 +612,7 @@ h1, h2, h3 {
   color: var(--white);
 }
 
-/* Hero Section */
+/* Hero Section (legacy for other pages) */
 .hero-section {
   position: relative;
   min-height: 50vh;
@@ -265,7 +631,7 @@ h1, h2, h3 {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 300px; /* Adjust this value to control fade height */
+  height: 300px;
   background: linear-gradient(to bottom, transparent, rgba(17, 17, 17, 1));
   pointer-events: none;
 }
@@ -273,18 +639,6 @@ h1, h2, h3 {
 .hero-section .container {
   position: relative;
   z-index: 2;
-}
-
-/* Update mobile styles */
-@media (max-width: 991px) {
-  .hero-section {
-    background-attachment: scroll;
-    padding: 50px 0;
-  }
-  
-  .hero-section h1 {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-  }
 }
 
 .hero-section h1 {
@@ -348,6 +702,71 @@ h1, h2, h3 {
     flex-direction: column;
     gap: 1.5rem;
   }
+
+  .hero-section {
+    background-attachment: scroll;
+    padding: 50px 0;
+  }
+
+  .hero-section h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  /* Redesign responsive */
+  .redesign-hero {
+    background-attachment: scroll;
+  }
+
+  .redesign-image-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .redesign-image-grid-tall {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .redesign-image-grid-tall img {
+    min-height: 200px;
+    height: 200px;
+  }
+
+  .redesign-image-grid-large img {
+    height: 200px;
+  }
+
+  .redesign-image-grid-item:nth-child(3) img,
+  .redesign-image-grid-item:nth-child(4) img {
+    height: 160px;
+  }
+
+  .redesign-market-card {
+    flex-direction: column;
+  }
+
+  .redesign-market-card-image {
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+
+  .redesign-section {
+    padding: 60px 0;
+  }
+
+  .redesign-footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .redesign-footer-nav {
+    justify-content: center;
+  }
+
+  .redesign-footer-social {
+    justify-content: center;
+  }
 }
 
 /* Dark Mode Optimizations */
@@ -366,7 +785,7 @@ h1, h2, h3 {
     background: none;
     border: none;
   }
-  
+
   .btn,
   .contact-form button {
     border: 1px solid #000;
